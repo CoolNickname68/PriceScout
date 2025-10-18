@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceScout - Поиск товаров по маркетплейсам</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 PriceScout</h1>
+            <p>Найди лучшие цены на всех маркетплейсах</p>
+        </header>
+
+        <div class="search-section">
+            <form action="/search" method="get" class="search-form">
+                <div class="search-box">
+                    <input type="text" name="q" placeholder="Например: iPhone 15, ноутбук, наушники..." required>
+                    <button type="submit">Найти</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="popular-section">
+            <h2>🔥 Популярные категории</h2>
+            <div class="popular-grid">
+                {% for product in popular_products %}
+                <a href="/search?q={{ product.query }}" class="popular-card">
+                    <span>{{ product.name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>🛒 Ozon</h3>
+                <p>Тысячи товаров с быстрой доставкой</p>
+            </div>
+            <div class="feature">
+                <h3>📦 Wildberries</h3>
+                <p>Широкий ассортимент и акции</p>
+            </div>
+            <div class="feature">
+                <h3>🎯 Яндекс Маркет</h3>
+                <p>Проверенные продавцы и отзывы</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>PriceScout &copy; 2024 - Сравнение цен в реальном времени</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты поиска: {{ query }} - PriceScout</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="/" class="home-link">🔍 PriceScout</a></h1>
+            
+            <div class="search-section">
+                <form action="/search" method="get" class="search-form">
+                    <div class="search-box">
+                        <input type="text" name="q" value="{{ query }}" placeholder="Что ищем?" required>
+                        <button type="submit">Найти</button>
+                    </div>
+                </form>
+            </div>
+        </header>
+
+        <div class="results-header">
+            <h2>Результаты поиска: "{{ query }}"</h2>
+            <div class="stats">
+                <span>Найдено товаров: {{ total_count }}</span>
+                <span class="sources">
+                    {% if sources.ozon %}<span class="source-tag ozon">Ozon: {{ sources.ozon }}</span>{% endif %}
+                    {% if sources.wildberries %}<span class="source-tag wb">WB: {{ sources.wildberries }}</span>{% endif %}
+                    {% if sources.yandex %}<span class="source-tag yandex">Яндекс: {{ sources.yandex }}</span>{% endif %}
+                </span>
+            </div>
+        </div>
+
+        {% if results %}
+        <div class="results-grid">
+            {% for product in results %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.title }}" onerror="this.style.display='none'">
+                    {% else %}
+                    <div class="no-image">📷</div>
+                    {% endif %}
+                </div>
+                
+                <div class="product-info">
+                    <h3 class="product-title">{{ product.title }}</h3>
+                    
+                    <div class="product-meta">
+                        <span class="site-badge {{ product.site.lower().replace(' ', '-') }}">
+                            {{ product.site }}
+                        </span>
+                        {% if product.rating %}
+                        <span class="rating">⭐ {{ product.rating }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="product-price">
+                        {% if product.price != "—" %}
+                            {{ product.price }} ₽
+                        {% else %}
+                            Цена не указана
+                        {% endif %}
+                    </div>
+                    
+                    <a href="{{ product.link }}" target="_blank" class="buy-button">
+                        Перейти к товару →
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <h3>😕 Ничего не найдено</h3>
+            <p>Попробуйте изменить запрос или посмотрите <a href="/">популярные категории</a></p>
+        </div>
+        {% endif %}
+
+        <div class="back-home">
+            <a href="/" class="home-button">← Новый поиск</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>PriceScout &copy; 2024</p>
+    </footer>
+</body>
+</html>
